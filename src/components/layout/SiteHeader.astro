@@ -1,15 +1,25 @@
 ---
-import CardNav from './CardNav.astro';
-import { cardNavItems, cardNavTheme } from '@/lib/card-nav-items';
+import { contactEmail } from '@/lib/site-url';
 ---
 
-<header>
+<header class="border-b-2 border-surface-border bg-surface">
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[110] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-surface"
   >
     Skip to content
   </a>
-
-  <CardNav brandName="Kalen Young" brandHref="/" items={cardNavItems} {...cardNavTheme} />
+  <div class="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+      <img src="/images/icons/logo-new.svg" alt="" aria-hidden="true" width="32" height="32" class="h-8 w-8" />
+      <span class="font-display text-lg font-bold uppercase tracking-tight text-paper">Kalen Young</span>
+    </a>
+    <a
+      href={`mailto:${contactEmail}`}
+      data-umami-event="contact-click"
+      class="border-2 border-accent bg-accent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:hover:border-paper motion-safe:hover:bg-paper"
+    >
+      Email me
+    </a>
+  </div>
 </header>

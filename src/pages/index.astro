@@ -1,45 +1,174 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteFooter from '../components/layout/SiteFooter.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
-import Hero from '../components/sections/Hero.astro';
-import ProductionExperience from '../components/sections/ProductionExperience.astro';
-import FeaturedProjects from '../components/sections/FeaturedProjects.astro';
-import About from '../components/sections/About.astro';
-import Contact from '../components/sections/Contact.astro';
-import { getCollection } from 'astro:content';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import LineWaves from '../components/effects/LineWaves.astro';
+import IconGithubMark from '../components/icons/IconGithubMark.astro';
+import IconLinkedinMark from '../components/icons/IconLinkedinMark.astro';
+import IconEmailOutline from '../components/icons/IconEmailOutline.astro';
+import { contactEmail, personSchemaLinks } from '../lib/site-url';
 
-const projects = await getCollection('projects');
-const flagship = projects.find((p) => p.data.flagship);
-const secondaryOrder = ['personal-budget-tracker', 'simon-clark-fitness'] as const;
-const secondary = projects
-  .filter((p) => !p.data.flagship)
-  .sort((a, b) => {
-    const ia = secondaryOrder.indexOf(a.id as (typeof secondaryOrder)[number]);
-    const ib = secondaryOrder.indexOf(b.id as (typeof secondaryOrder)[number]);
-    if (ia === -1 && ib === -1) return b.data.year - a.data.year;
-    if (ia === -1) return 1;
-    if (ib === -1) return -1;
-    return ia - ib;
-  });
-
-if (!flagship) {
-  throw new Error('Content collection must include one flagship project.');
-}
-
-const title = 'Kalen Young — Angular & TypeScript Frontend Developer';
+const title = 'Kalen Young — Shopify Developer at Honey Whale';
 const description =
-  'Angular & TypeScript frontend developer. Production work at COHO (UK proptech). Freelance & remote. Dual UK / South African citizen.';
+  'Kalen Young is a Shopify developer at Honey Whale, based in Durban. Grew up in England, dual UK / South African citizen.';
+
+const facts = [
+  { label: 'Works at', value: 'Honey Whale' },
+  { label: 'Based in', value: 'Durban · UTC+2' },
+  { label: 'Citizenship', value: 'UK · ZA' },
+] as const;
+
+const links = [
+  {
+    label: 'Email',
+    detail: contactEmail,
+    href: `mailto:${contactEmail}`,
+    icon: IconEmailOutline,
+    external: false,
+    event: 'contact-click',
+    platform: undefined,
+  },
+  {
+    label: 'LinkedIn',
+    detail: 'in/kalen-young',
+    href: personSchemaLinks.linkedin,
+    icon: IconLinkedinMark,
+    external: true,
+    event: 'social-click',
+    platform: 'linkedin',
+  },
+  {
+    label: 'GitHub',
+    detail: 'kalenyng',
+    href: personSchemaLinks.github,
+    icon: IconGithubMark,
+    external: true,
+    event: 'social-click',
+    platform: 'github',
+  },
+] as const;
 ---
 
 <BaseLayout {title} {description} path="/">
   <SiteHeader />
   <main id="main" tabindex="-1">
-    <Hero />
-    <ProductionExperience />
-    <FeaturedProjects flagship={flagship} secondary={secondary} />
-    <About />
-    <Contact />
+    <section
+      id="intro"
+      class="relative overflow-hidden border-b-2 border-surface-border"
+      aria-labelledby="intro-heading"
+    >
+      <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <LineWaves
+          speed={0.3}
+          innerLineCount={32}
+          outerLineCount={36}
+          warpIntensity={1.0}
+          rotation={-45}
+          edgeFadeWidth={0.0}
+          colorCycleSpeed={1.0}
+          brightness={0.2}
+          color1="#e8610a"
+          color2="#e8610a"
+          color3="#e8610a"
+          enableMouseInteraction={true}
+          mouseInfluence={2.0}
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-surface/75 via-surface/60 to-surface/85"></div>
+      </div>
+
+      <div
+        class="relative z-10 mx-auto grid max-w-[1400px] gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-center lg:gap-20 lg:px-8 lg:py-28"
+      >
+        <div class="order-2 space-y-8 lg:order-1">
+          <p class="brutal-label inline-block border-2 border-accent bg-accent px-3 py-1.5 text-surface">
+            Shopify developer · Durban
+          </p>
+
+          <h1
+            id="intro-heading"
+            class="font-display text-[clamp(3.25rem,13vw,9rem)] font-extrabold uppercase leading-[0.85] tracking-tight text-paper"
+          >
+            Kalen <span class="text-accent">Young.</span>
+          </h1>
+
+          <div class="max-w-2xl space-y-4 text-[17px] leading-relaxed text-paper/75">
+            <p>
+              I'm a developer at <strong class="text-paper">Honey Whale</strong>, where I build and look after
+              Shopify stores for the agency's clients: custom sections, theme work, and hooking Shopify up to the
+              other tools they run.
+            </p>
+            <p>
+              Before that I wrote Angular for COHO, a UK property tech company, and built sites for freelance
+              clients.
+            </p>
+            <p>
+              I grew up in England and live in Durban now. Outside of work I ride motorbikes, ski when the
+              mountains cooperate, and make music.
+            </p>
+          </div>
+
+          <dl
+            class="grid grid-cols-3 gap-0 border-t-2 border-surface-border pt-6 font-mono text-[11px] uppercase tracking-[0.15em]"
+          >
+            {
+              facts.map((fact, i) => (
+                <div class:list={[i > 0 && 'border-l-2 border-surface-border pl-4']}>
+                  <dt class="text-paper/35">{fact.label}</dt>
+                  <dd class="mt-1 text-paper/75">{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <img
+            src="/images/kalen-young.webp"
+            alt="Kalen Young"
+            width="720"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-square w-48 border-2 border-surface-border object-cover sm:w-64 lg:w-full"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-16" aria-labelledby="links-heading">
+      <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        <h2 id="links-heading" class="brutal-label mb-6">Get in touch</h2>
+        <ul class="grid gap-0 border-2 border-surface-border bg-surface-raised sm:grid-cols-3">
+          {
+            links.map((link, i) => {
+              const Icon = link.icon;
+              return (
+                <li class:list={[i > 0 && 'border-t-2 border-surface-border sm:border-l-2 sm:border-t-0']}>
+                  <a
+                    href={link.href}
+                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    data-umami-event={link.event}
+                    {...(link.platform ? { 'data-umami-event-platform': link.platform } : {})}
+                    class="group flex h-full items-center gap-4 p-6 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent motion-safe:hover:bg-accent"
+                  >
+                    <Icon class="h-6 w-6 shrink-0 text-accent! motion-safe:group-hover:text-surface!" />
+                    <span class="min-w-0">
+                      <span class="block font-display text-xl font-bold uppercase tracking-tight text-paper motion-safe:group-hover:text-surface">
+                        {link.label}
+                        {link.external && <span class="sr-only"> (opens in a new tab)</span>}
+                      </span>
+                      <span class="block truncate font-mono text-[11px] uppercase tracking-[0.15em] text-paper/45 motion-safe:group-hover:text-surface/75">
+                        {link.detail}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </section>
   </main>
   <SiteFooter />
 </BaseLayout>

@@ -13,3 +13,5 @@ export const personSchemaLinks = {
   github: 'https://github.com/kalenyng',
   linkedin: 'https://www.linkedin.com/in/kalen-young',
 } as const;
+
+export const contactEmail = 'kalen@kalenyoung.co.uk';
