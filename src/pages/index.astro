@@ -6,7 +6,10 @@ import LineWaves from '../components/effects/LineWaves.astro';
 import IconGithubMark from '../components/icons/IconGithubMark.astro';
 import IconLinkedinMark from '../components/icons/IconLinkedinMark.astro';
 import IconEmailOutline from '../components/icons/IconEmailOutline.astro';
+import GlowWidgetShell from '../components/ui/GlowWidgetShell.astro';
+import MotionReveal from '../components/motion/MotionReveal.astro';
 import { contactEmail, personSchemaLinks } from '../lib/site-url';
+import { borderGlowAboutBg } from '../lib/border-glow-theme';
 
 const title = 'Kalen Young — Shopify Developer at Honey Whale';
 const description =
@@ -53,7 +56,7 @@ const links = [
   <SiteHeader />
   <main id="main" tabindex="-1">
     <section
-      id="intro"
+      id="hero"
       class="relative overflow-hidden border-b-2 border-surface-border"
       aria-labelledby="intro-heading"
     >
@@ -80,28 +83,39 @@ const links = [
         class="relative z-10 mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
       >
         <div class="max-w-4xl space-y-8">
-          <p class="brutal-label inline-block border-2 border-accent bg-accent px-3 py-1.5 text-surface">
-            Shopify developer · Durban
-          </p>
+          <div class="overflow-hidden">
+            <p
+              data-hero-badge
+              class="brutal-label inline-block border-2 border-accent bg-accent px-3 py-1.5 text-surface"
+            >
+              Shopify developer · Durban
+            </p>
+          </div>
 
           <h1
             id="intro-heading"
-            class="font-display text-[clamp(3.25rem,13vw,9rem)] font-extrabold uppercase leading-[0.85] tracking-tight text-paper"
+            class="font-display text-[clamp(4rem,18vw,11rem)] font-extrabold uppercase leading-[0.85] tracking-tight text-paper"
           >
-            Kalen <span class="text-accent">Young.</span>
+            <span class="sr-only">Kalen Young</span>
+            <span class="block overflow-hidden pb-1" aria-hidden="true">
+              <span data-hero-line class="inline-block">Kalen</span>
+            </span>
+            <span class="block overflow-hidden pb-1" aria-hidden="true">
+              <span data-hero-line class="inline-block text-accent">Young.</span>
+            </span>
           </h1>
 
           <div class="max-w-2xl space-y-4 text-[17px] leading-relaxed text-paper/75">
-            <p>
+            <p data-hero-pop>
               I'm a developer at <strong class="text-paper">Honey Whale</strong>, where I build and look after
               Shopify stores for the agency's clients: custom sections, theme work, and hooking Shopify up to the
               other tools they run.
             </p>
-            <p>
+            <p data-hero-pop>
               Before that I wrote Angular for COHO, a UK property tech company, and built sites for freelance
               clients.
             </p>
-            <p>
+            <p data-hero-pop>
               I grew up in England and live in Durban now. Outside of work I ride motorbikes, ski when the
               mountains cooperate, and make music.
             </p>
@@ -112,7 +126,7 @@ const links = [
           >
             {
               facts.map((fact, i) => (
-                <div class:list={[i > 0 && 'border-l-2 border-surface-border pl-4']}>
+                <div data-hero-stat class:list={[i > 0 && 'border-l-2 border-surface-border pl-4']}>
                   <dt class="text-paper/35">{fact.label}</dt>
                   <dd class="mt-1 text-paper/75">{fact.value}</dd>
                 </div>
@@ -123,33 +137,39 @@ const links = [
       </div>
     </section>
 
-    <section class="py-12 sm:py-16" aria-labelledby="links-heading">
+    <section class="py-16 sm:py-20" aria-labelledby="links-heading">
       <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <h2 id="links-heading" class="brutal-label mb-6">Get in touch</h2>
-        <ul class="grid gap-0 border-2 border-surface-border bg-surface-raised lg:grid-cols-3">
+        <MotionReveal>
+          <h2 id="links-heading" class="brutal-label mb-6">Get in touch</h2>
+        </MotionReveal>
+        <ul class="grid gap-4 lg:grid-cols-3">
           {
             links.map((link, i) => {
               const Icon = link.icon;
               return (
-                <li class:list={[i > 0 && 'border-t-2 border-surface-border lg:border-l-2 lg:border-t-0']}>
-                  <a
-                    href={link.href}
-                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    data-umami-event={link.event}
-                    {...(link.platform ? { 'data-umami-event-platform': link.platform } : {})}
-                    class="group flex h-full items-center gap-4 p-6 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent motion-safe:hover:bg-accent"
-                  >
-                    <Icon class="h-6 w-6 shrink-0 text-accent! motion-safe:group-hover:text-surface!" />
-                    <span class="min-w-0">
-                      <span class="block font-display text-xl font-bold uppercase tracking-tight text-paper motion-safe:group-hover:text-surface">
-                        {link.label}
-                        {link.external && <span class="sr-only"> (opens in a new tab)</span>}
-                      </span>
-                      <span class="block truncate font-mono text-[11px] uppercase tracking-[0.15em] text-paper/45 motion-safe:group-hover:text-surface/75">
-                        {link.detail}
-                      </span>
-                    </span>
-                  </a>
+                <li>
+                  <MotionReveal delay={60 + i * 60} class="h-full">
+                    <GlowWidgetShell class="h-full" backgroundColor={borderGlowAboutBg}>
+                      <a
+                        href={link.href}
+                        {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        data-umami-event={link.event}
+                        {...(link.platform ? { 'data-umami-event-platform': link.platform } : {})}
+                        class="group flex items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
+                      >
+                        <Icon class="h-6 w-6 shrink-0 text-accent!" />
+                        <span class="min-w-0">
+                          <span class="block font-display text-xl font-bold uppercase tracking-tight text-paper motion-safe:group-hover:text-accent">
+                            {link.label}
+                            {link.external && <span class="sr-only"> (opens in a new tab)</span>}
+                          </span>
+                          <span class="block truncate font-mono text-[11px] uppercase tracking-[0.15em] text-paper/45">
+                            {link.detail}
+                          </span>
+                        </span>
+                      </a>
+                    </GlowWidgetShell>
+                  </MotionReveal>
                 </li>
               );
             })
@@ -161,3 +181,33 @@ const links = [
   <SiteFooter />
 </BaseLayout>
 
+<script>
+  import gsap from 'gsap';
+
+  const runHero = () => {
+    const hero = document.querySelector('#hero');
+    if (!hero || hero.hasAttribute('data-hero-ready')) return;
+
+    const markReady = () => hero.setAttribute('data-hero-ready', '');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      markReady();
+      return;
+    }
+
+    const show = { visibility: 'visible' as const };
+    gsap.set('[data-hero-badge]', { y: 24, opacity: 0 });
+    gsap.set('[data-hero-line]', { yPercent: 115, opacity: 0 });
+    gsap.set('[data-hero-pop]', { y: 28, opacity: 0 });
+    gsap.set('[data-hero-stat]', { y: 40, opacity: 0 });
+
+    gsap
+      .timeline({ defaults: { ease: 'power4.out' }, onComplete: markReady })
+      .to('[data-hero-badge]', { y: 0, opacity: 1, ...show, duration: 0.45 }, 0.1)
+      .to('[data-hero-line]', { yPercent: 0, opacity: 1, ...show, duration: 0.72, stagger: 0.11 }, 0.22)
+      .to('[data-hero-pop]', { y: 0, opacity: 1, ...show, duration: 0.55, stagger: 0.08 }, 0.55)
+      .to('[data-hero-stat]', { y: 0, opacity: 1, ...show, duration: 0.5, stagger: 0.09, ease: 'power3.out' }, 0.8);
+  };
+
+  document.addEventListener('astro:page-load', runHero);
+</script>

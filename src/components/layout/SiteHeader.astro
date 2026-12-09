@@ -1,5 +1,6 @@
 ---
 import { contactEmail } from '@/lib/site-url';
+import NavLogoPersistent from './NavLogoPersistent.astro';
 ---
 
 <header class="border-b-2 border-surface-border bg-surface">
@@ -11,7 +12,7 @@ import { contactEmail } from '@/lib/site-url';
   </a>
   <div class="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
     <a href="/" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-      <img src="/images/icons/logo-new.svg" alt="" aria-hidden="true" width="32" height="32" class="h-8 w-8" />
+      <NavLogoPersistent />
       <span class="font-display text-lg font-bold uppercase tracking-tight text-paper">Kalen Young</span>
     </a>
     <a

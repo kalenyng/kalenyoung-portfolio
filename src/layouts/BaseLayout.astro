@@ -1,6 +1,8 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import Seo from '../components/seo/Seo.astro';
 import PersonSchema from '../components/seo/PersonSchema.astro';
+import RevealObserver from '../components/motion/RevealObserver.astro';
 import { isPreviewBuild } from '../lib/site-build';
 import '../styles/global.css';
 import ibmPlex400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
@@ -24,6 +26,11 @@ const isHome = path === '/';
   <head>
     <script is:inline>
       document.documentElement.classList.add('js');
+      // Safety net: never leave the hero hidden if its animation script fails to load.
+      setTimeout(function () {
+        var hero = document.getElementById('hero');
+        if (hero) hero.setAttribute('data-hero-ready', '');
+      }, 4000);
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,15 +51,32 @@ const isHome = path === '/';
     <link rel="icon" type="image/svg+xml" href="/images/icons/logo-new.svg" />
     <Seo title={title} description={description} path={path} image={image} noindex={noindex} />
     {isHome && <PersonSchema />}
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="38ebadc9-0eff-4c68-917b-3cf04f627bef"
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="38ebadc9-0eff-4c68-917b-3cf04f627bef"
     ></script>
+    <ClientRouter />
     <slot name="head" />
   </head>
   <body class="relative">
+    <noscript>
+      <style>
+        [data-motion-reveal],
+        [data-hero-line],
+        [data-hero-pop],
+        [data-hero-badge],
+        [data-hero-stat] {
+          opacity: 1 !important;
+          visibility: visible !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
     <slot />
+    <RevealObserver />
     <script>
+      import { setupNavLogoController } from '@/lib/nav-logo-controller';
       import { setupHeroLineWaves } from '@/lib/hero-line-waves-boot';
 
+      setupNavLogoController();
       setupHeroLineWaves();
     </script>
   </body>

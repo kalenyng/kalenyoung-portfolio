@@ -1,0 +1,56 @@
+---
+import BorderGlow from '../effects/BorderGlow.jsx';
+import '../effects/BorderGlow.css';
+import { borderGlowTheme } from '../../lib/border-glow-theme';
+
+export interface Props {
+  class?: string;
+  featured?: boolean;
+  backgroundColor: string;
+}
+
+const { class: className, featured = false, backgroundColor } = Astro.props;
+
+const innerClass = featured ? 'relative h-full p-6 sm:p-7' : 'relative h-full p-5 sm:p-6';
+
+const glowProps = {
+  backgroundColor,
+  edgeSensitivity: borderGlowTheme.edgeSensitivity,
+  glowColor: borderGlowTheme.glowColor,
+  borderRadius: borderGlowTheme.borderRadius,
+  glowRadius: borderGlowTheme.glowRadius,
+  glowIntensity: borderGlowTheme.glowIntensity,
+  coneSpread: borderGlowTheme.coneSpread,
+  animated: borderGlowTheme.animated,
+  colors: [...borderGlowTheme.colors],
+  fillOpacity: borderGlowTheme.fillOpacity,
+  tilt: borderGlowTheme.tilt,
+  rotateAmplitude: borderGlowTheme.rotateAmplitude,
+  scaleOnHover: borderGlowTheme.scaleOnHover,
+};
+---
+
+<div class="h-full" data-glow-shell>
+  <div
+    data-glow-static
+    class:list={['h-full border-2 border-surface-border min-[769px]:hidden', className]}
+    style={{ backgroundColor }}
+  >
+    <div class={innerClass}>
+      <slot />
+    </div>
+  </div>
+
+  <div data-glow-enhanced class="hidden h-full min-[769px]:block">
+    <BorderGlow client:media="(min-width: 769px)" className={`h-full ${className ?? ''}`} {...glowProps}>
+      <div class={innerClass}>
+        <slot />
+      </div>
+    </BorderGlow>
+  </div>
+</div>
+
+<script>
+  import { setupGlowWidgetA11y } from '@/lib/glow-widget-a11y';
+  document.addEventListener('astro:page-load', () => setupGlowWidgetA11y());
+</script>

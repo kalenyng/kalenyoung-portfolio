@@ -364,3 +364,49 @@
     }
   }
 }
+
+/* 3D logo in the header: PNG fallback until the WebGL logo is ready. */
+.nav-brand__logo-slot {
+  position: relative;
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+.nav-brand__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.nav-brand__logo-slot:has([data-nav-logo-state='ready']) .nav-brand__fallback {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.nav-brand__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nav-brand__scene[data-nav-logo-state='ready'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s ease;
+}
+
+.nav-brand__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
