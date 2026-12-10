@@ -1,10 +1,10 @@
 # Kalen Young
 
-> Shopify developer at Honey Whale, based in Durban, South Africa. Grew up in England, dual UK / South African citizen.
+> Shopify developer based in Durban, South Africa. Grew up in England, dual UK / South African citizen.
 
 ## About
 
-Kalen Young builds and looks after Shopify stores for Honey Whale's clients: custom sections, theme work and integrations with other platforms. Before Honey Whale he wrote Angular for COHO, a UK property technology company, and built sites for freelance clients.
+Kalen Young builds and looks after Shopify stores at an agency: custom sections, theme work and integrations with other platforms. Before that he wrote Angular for COHO, a UK property technology company, and built sites for freelance clients.
 
 ## Contact
 

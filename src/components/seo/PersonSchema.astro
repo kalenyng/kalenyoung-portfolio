@@ -11,7 +11,7 @@ const person = {
   email: contactEmail,
   jobTitle: 'Shopify Developer',
   description:
-    'Shopify developer at Honey Whale, based in Durban. Grew up in England, dual UK / South African citizen.',
+    'Shopify developer based in Durban. Grew up in England, dual UK / South African citizen.',
   image: `${site}/images/kalen-young.webp`,
   nationality: [
     { '@type': 'Country', name: 'United Kingdom' },
@@ -26,10 +26,6 @@ const person = {
     },
   },
   knowsAbout: ['Shopify', 'Shopify theme development', 'Liquid', 'TypeScript', 'Angular', 'Astro'],
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Honey Whale',
-  },
   sameAs: [personSchemaLinks.github, personSchemaLinks.linkedin],
 };
 
@@ -38,7 +34,7 @@ const website = {
   '@id': `${site}/#website`,
   url: site,
   name: 'Kalen Young',
-  description: 'Kalen Young, Shopify developer at Honey Whale',
+  description: 'Kalen Young, Shopify developer',
   author: { '@id': `${site}/#person` },
 };
 
@@ -46,7 +42,7 @@ const profilePage = {
   '@type': 'ProfilePage',
   '@id': `${site}/#profilepage`,
   url: site,
-  name: 'Kalen Young — Shopify Developer at Honey Whale',
+  name: 'Kalen Young — Shopify Developer',
   mainEntity: { '@id': `${site}/#person` },
 };
 
