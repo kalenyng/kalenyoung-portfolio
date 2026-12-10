@@ -1,5 +1,5 @@
 ---
-import { contactEmail } from '@/lib/site-url';
+import { personSchemaLinks } from '@/lib/site-url';
 import NavLogoPersistent from './NavLogoPersistent.astro';
 ---
 
@@ -15,12 +15,27 @@ import NavLogoPersistent from './NavLogoPersistent.astro';
       <NavLogoPersistent />
       <span class="font-display text-lg font-bold uppercase tracking-tight text-paper">Kalen Young</span>
     </a>
-    <a
-      href={`mailto:${contactEmail}`}
-      data-umami-event="contact-click"
-      class="border-2 border-accent bg-accent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:hover:border-paper motion-safe:hover:bg-paper"
-    >
-      Email me
-    </a>
+    <nav aria-label="Profiles" class="flex items-center gap-5">
+      <a
+        href={personSchemaLinks.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="social-click"
+        data-umami-event-platform="linkedin"
+        class="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-safe:hover:text-accent"
+      >
+        LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a
+        href={personSchemaLinks.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="social-click"
+        data-umami-event-platform="github"
+        class="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-safe:hover:text-accent"
+      >
+        GitHub<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </nav>
   </div>
 </header>
